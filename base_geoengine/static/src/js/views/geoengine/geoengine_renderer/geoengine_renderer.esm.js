@@ -1405,8 +1405,9 @@ export class GeoengineRenderer extends Component {
         if (!cfg.attribute_field_id) {
             return true;
         }
-        const indicator_values = this.extractLayerValues(cfg, data);
-        if (indicator_values.some((item) => typeof item === "undefined")) {
+        // Check the raw records: extractLayerValues() drops undefined values
+        const indicator = cfg.attribute_field_id[1];
+        if (data.some((item) => item._values[indicator] === undefined)) {
             this.notification.add(
                 _t(
                     'Customize view to use Attribute Field: "%s"',
